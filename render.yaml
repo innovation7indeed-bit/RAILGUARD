@@ -1,0 +1,24 @@
+services:
+  - type: web
+    runtime: docker
+    name: railguard
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: railguard-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_MINUTES
+        value: "480"
+      - key: TELEMETRY_INTERVAL_SECONDS
+        value: "3"
+      - key: DEMO_MODE
+        value: "false"
+databases:
+  - name: railguard-db
+    plan: free
+    databaseName: railguard
+    user: railguard

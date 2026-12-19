@@ -1,0 +1,11 @@
+.env
+*.db
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv312/
+node_modules/
+dist/
+coverage/
+frontend/.env
+

@@ -1,0 +1,33 @@
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: railguard
+      POSTGRES_USER: railguard
+      POSTGRES_PASSWORD: railguard_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - railguard_postgres:/var/lib/postgresql/data
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://railguard:railguard_dev_only@database:5432/railguard
+      JWT_SECRET: change-this-before-deploying
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8010:8000"
+    depends_on:
+      - database
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8010/api
+      VITE_WS_URL: ws://localhost:8010/ws
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+volumes:
+  railguard_postgres:
+
