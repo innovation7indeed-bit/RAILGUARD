@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RAILGUARD
 
 RAILGUARD is a full-stack, software-only railway security operations demonstrator. It centralizes simulated handheld and quadruped detection devices, sensor readings, incidents, alerts, reports, and station monitoring. All detection outcomes are explicitly synthetic and require human verification.
@@ -64,3 +65,6 @@ The repository includes `Dockerfile` and `render.yaml` for a simple public deplo
 3. Wait for the web service build to finish and open its generated `https://…onrender.com` URL. The first request can take around a minute after the free service has been idle.
 
 The Blueprint generates the JWT secret and securely links the service to its Postgres database. It deliberately sets `DEMO_MODE=false`; create the first administrator from the public initialization screen. Free Render services are suitable for demonstrations only: the service sleeps after idle periods and the free Postgres database expires after 30 days.
+=======
+# RAILGUARD
+>>>>>>> 060a0c10a74ce006b928d8c9212b04f2f10b3d6d
